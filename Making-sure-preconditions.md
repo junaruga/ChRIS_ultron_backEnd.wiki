@@ -58,3 +58,5 @@ The instruction is [here](https://www.tecmint.com/disable-selinux-in-centos-rhel
     $ docker swarm init
     $ docker swarm leave --force
     ```
+
+* Apply this patch: https://github.com/FNNDSC/ChRIS_ultron_backEnd/commit/689d3a56527ebbebe071b15a49ac7f73d9aebb0e .
