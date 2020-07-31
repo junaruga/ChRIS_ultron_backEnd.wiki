@@ -1,6 +1,6 @@
 ## SELinux
 
-Do we need to disable SE Linux? The instruction is [here](https://www.tecmint.com/disable-selinux-in-centos-rhel-fedora/).
+[WIP] Do we need to disable SE Linux? The instruction is [here](https://www.tecmint.com/disable-selinux-in-centos-rhel-fedora/).
 
 ## Docker
 
