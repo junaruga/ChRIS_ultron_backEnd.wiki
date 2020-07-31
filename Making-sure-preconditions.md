@@ -25,6 +25,6 @@ Do we need to disable SE Linux? The instruction is [here](https://www.tecmint.co
 * Then make sure `docker swarm` works.
 
     ```
-    docker swarm init
-    docker swarm leave --force
+    $ docker swarm init
+    $ docker swarm leave --force
     ```
