@@ -1,6 +1,36 @@
 ## SELinux
 
-[WIP] Do we need to disable SE Linux? The instruction is [here](https://www.tecmint.com/disable-selinux-in-centos-rhel-fedora/).
+If SELinux is enabled & the mode is enforcing, please change the mode to permissive or disable it. We recognize that it's not a great situation.
+
+```
+$ sestatus
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      32
+```
+
+The SELinux mode enforcing causes the following error when running `./make.sh`.
+
+```
+$ ./make.sh
+...
+│                25: Restarting CUBE's Django development server                 │▒
+│                            in interactive mode...                              │▒
+...
+python: can't open file 'check_db_connection.py': [Errno 13] Permission denied
+python: can't open file 'manage.py': [Errno 13] Permission denied
+python: can't open file 'manage.py': [Errno 13] Permission denied
+```
+
+The instruction is [here](https://www.tecmint.com/disable-selinux-in-centos-rhel-fedora/).
+
 
 ## Docker
 
