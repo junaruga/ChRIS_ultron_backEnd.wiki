@@ -1,3 +1,22 @@
+## SELinux
+
+```
+$ sestatus
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Memory protection checking:     actual (secure)
+Max kernel policy version:      32
+```
+
+Apply [this patch](https://github.com/FNNDSC/ChRIS_ultron_backEnd/commit/689d3a56527ebbebe071b15a49ac7f73d9aebb0e
+) to make `./make.sh` work when SELinux mode is enforcing.
+
 ## Docker
 
 * On a Linux machine make sure to add your computer user to the ``docker`` group. If your user is not added in the group, it causes a permission error when starting Docker. The instruction is [here](https://docs.docker.com/engine/install/linux-postinstall/).
@@ -24,5 +43,3 @@
     $ docker swarm init
     $ docker swarm leave --force
     ```
-
-* Apply this patch: https://github.com/FNNDSC/ChRIS_ultron_backEnd/commit/689d3a56527ebbebe071b15a49ac7f73d9aebb0e .
