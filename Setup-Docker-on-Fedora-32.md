@@ -58,7 +58,11 @@ If you are installing moby, then want to switch to Docker CE, run the following 
 ```
 $ sudo dnf remove moby-engine
 $ sudo dnf remove docker-compose
+```
 
+Remove the data and config files if you can.
+
+```
 $ sudo rm -rf /var/lib/docker
 $ sudo rm -rf /etc/docker
 $ sudo rm -f /etc/sysconfig/docker
@@ -86,10 +90,33 @@ Edit the downloaded repository config file, replacing `$releasever` (= Fedora re
 $ sed -i.bak 's/$releasever/31/g' /etc/yum.repos.d/docker-ce.repo
 ```
 
+#### Install docker-compose
+
+```
+$ curl -L "https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)" -o docker-compose
+$ chmod +x docker-compose
+$ sudo mv docker-compose /usr/local/bin/
+```
 
 ### b. Install Moby from Fedora official repository.
 
 Follow [this tutorial](https://fedoramagazine.org/docker-and-fedora-32/).
+
+#### Remove conflicts
+
+Refer [Docker CE official - Uninstall Docker Engine](https://docs.docker.com/engine/install/fedora/).
+
+```
+$ sudo dnf remove docker-ce docker-ce-cli containerd.io
+
+$ sudo rm -rf /var/lib/docker
+```
+
+#### Install Docker and docker-compose
+
+```
+$ sudo dnf install moby-engine docker-compose
+```
 
 Note you need to edit `/etc/sysconfig/docker` to remove `--live-restore` option to make `docker swarm` works. See [this instruction](https://forums.docker.com/t/28428/8) for detail.
 
