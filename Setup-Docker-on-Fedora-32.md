@@ -122,21 +122,21 @@ $ sudo rm -rf /var/lib/docker
 $ sudo dnf install moby-engine docker-compose
 ```
 
-You see dockerd is running with `--live-restore` option.
+You see dockerd is running with the `--live-restore` option.
 
 ```
 $ ps -wwef | grep docker
 root        5209       1  3 15:58 ?        00:00:00 /usr/bin/dockerd --host=fd:// --exec-opt native.cgroupdriver=systemd --selinux-enabled --log-driver=journald --storage-driver=overlay2 --live-restore --default-ulimit nofile=1024:1024 --init-path /usr/libexec/docker/docker-init --userland-proxy-path /usr/libexec/docker/docker-proxy
 ```
 
-In the condition, `docker swarm` does not work.
+In the condition, `docker swarm` does not work. When the `--live-restore` option is enabled, you see the following error message.
 
 ```
 $ docker swarm init
 Error response from daemon: --live-restore daemon configuration is incompatible with swarm mode
 ```
 
-You need to edit `/etc/sysconfig/docker` to remove `--live-restore` option to make `docker swarm` works. See [this instruction](https://forums.docker.com/t/28428/8) for detail. This is moby specific operation installed from Fedora repository. Docker CE does not have and see `/etc/sysconfig/docker` file. When `--live-restore` is enabled, you see the following error message.
+You need to edit `/etc/sysconfig/docker` to remove `--live-restore` option to make `docker swarm` work. See [this instruction](https://forums.docker.com/t/28428/8) for detail. This is moby specific operation installed from Fedora repository. Docker CE does not have and see `/etc/sysconfig/docker` file.
 
 ```
 $ sudo vi /etc/sysconfig/docker
