@@ -90,6 +90,10 @@ Edit the downloaded repository config file, replacing `$releasever` (= Fedora re
 $ sed -i.bak 's/$releasever/31/g' /etc/yum.repos.d/docker-ce.repo
 ```
 
+```
+$ sudo dnf install docker-ce docker-ce-cli containerd.io
+```
+
 #### Install docker-compose
 
 ```
