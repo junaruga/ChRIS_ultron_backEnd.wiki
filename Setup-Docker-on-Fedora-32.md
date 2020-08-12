@@ -46,8 +46,8 @@ You can refer [this ticket](https://github.com/docker/for-linux/issues/955#issue
 
 We would explain 2 use cases.
 
-a. Install Docker CE from docker official repository.
-b. Install Moby from Fedora official repository.
+* a. Install Docker CE from docker official repository.
+* b. Install Moby from Fedora official repository.
 
 ### a. Install Docker CE from docker official repository.
 
