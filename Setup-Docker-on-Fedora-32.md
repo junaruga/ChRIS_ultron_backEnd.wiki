@@ -4,24 +4,6 @@ This page is steps to setup Docker for the project on Fedora 32.
 
 See [Fedora Magazine - Docker and Fedora 32 - Step 1: System preparation](https://fedoramagazine.org/docker-and-fedora-32/) for detail.
 
-### Check SELinux status
-
-If SELinux is enabled as mode enforcing, apply [this patch](https://github.com/FNNDSC/ChRIS_ultron_backEnd/commit/689d3a56527ebbebe071b15a49ac7f73d9aebb0e) to make `./make.sh` work.
-
-```
-$ sestatus
-SELinux status:                 enabled
-SELinuxfs mount:                /sys/fs/selinux
-SELinux root directory:         /etc/selinux
-Loaded policy name:             targeted
-Current mode:                   enforcing
-Mode from config file:          enforcing
-Policy MLS status:              enabled
-Policy deny_unknown status:     allowed
-Memory protection checking:     actual (secure)
-Max kernel policy version:      32
-```
-
 ### Change cgroups to v1.
 
 As Docker does not support cgroups v2 that is the default on Fedora 32, change the cgroups to v1.
