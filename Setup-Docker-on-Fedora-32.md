@@ -16,9 +16,39 @@ $ sudo grubby --update-kernel=ALL --args="systemd.unified_cgroup_hierarchy=0"
 
 The first command will allow Docker to make remote connections. The second command will allow docker to make local connections
 
+Important note: I faced [this issue](https://bugzilla.redhat.com/show_bug.cgi?id=1817205) on my Fedora 32 later. It's safer not to try the following steps.
+
 ```
 $ sudo firewall-cmd --permanent --zone=trusted --add-interface=docker0
 $ sudo firewall-cmd --permanent --zone=FedoraWorkstation --add-masquerade
+$ sudo firewall-cmd --reload
+```
+
+If you want to remove the docker firewalld setting to be clean, you can run the following command.
+
+```
+$ sudo firewall-cmd --permanent --zone=trusted --remove-interface=docker0
+$ sudo firewall-cmd --reload
+```
+
+If you see the following result, "maybe" it's okay.
+
+```
+$ sudo firewall-cmd --get-active-zones
+FedoraWorkstation
+  interfaces: wlp2s0
+docker 
+  interfaces: docker0
+```
+
+As an alternative safer way to run docker, just change "nftables" to "iptables" in the following part.
+
+```
+$ sudo grep ^FirewallBackend /etc/firewalld/firewalld.conf
+FirewallBackend=nftables
+```
+
+```
 $ sudo firewall-cmd --reload
 ```
 
